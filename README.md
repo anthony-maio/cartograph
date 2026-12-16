@@ -114,6 +114,22 @@ cartograph context <repo> --task "<task>" --static --json
 
 The separate model-backed context workflow runs when you omit `--static`; configure a provider before using it. Neither mode proves that a selected file contains the bug.
 
+## Comparison with Trail-Code (formerly Graft)
+
+Cartograph and [Trail-Code](https://github.com/trailhq/Trail-Code) both build local code context without a model call in their core static workflows.
+
+| | Cartograph | Trail-Code |
+| --- | --- | --- |
+| Code analysis | Ranks files using repository structure and import dependencies, then matches files to a task. | Builds a tree-sitter graph of symbols and calls for supported languages and refreshes it as the working tree changes. |
+| Context delivery | Run `packet` for a typed brief with key files and suggested validation targets, or `context --static` for task-matched source. | Agent hooks surface relevant code pointers and learnings during a session. Agents can also query the map through CLI or MCP. |
+| Persistence | Caches run manifests and artifacts locally. Export a packet to hand the same brief to another agent or workflow. | Caches the map locally in `graft/`. Personal learnings stay in `~/.trail`, and teams can share repo learnings by committing `.trail/`. |
+| Integrations | CLI and MCP, with Claude Code, OpenClaw, and Hermes integrations. | CLI and MCP, with hooks for Claude Code, Codex, and Pi and MCP or instruction-file integrations for hosts such as Cursor. |
+| Requirements | Node.js 20+. Static analysis of a local checkout needs no model key. | Node.js 20.16 through 20.x, or 22.3+. The code map needs no model key. Deep summaries use a model, and backfilling past Claude sessions uses Claude Code. |
+
+Choose Cartograph when you want a reusable handoff for a specific bug fix, PR review, or investigation. Choose Trail-Code when you want function and caller navigation during ongoing sessions and want project decisions to carry across sessions or teammates.
+
+Cartograph's [task-packet benchmark](./benchmarks/task-packets) scores the relevance of selected files, dependencies, and validation targets. Trail-Code reports [33 of 50 SWE-bench Verified tasks solved](https://github.com/trailhq/Trail-Code#swe-bench-verified) with the graft map versus 27 with the same agent without it. The published suites measure different outcomes and provide no head-to-head result.
+
 ## Command Surface
 
 ```bash
